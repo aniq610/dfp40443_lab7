@@ -30,3 +30,37 @@ require __DIR__ . '/header.php';
     <?php endforeach; ?>
 </table>
 <?php require __DIR__ . '/footer.php'; ?>
+
+<?php
+require_once __DIR__ . '/db.php';
+require_once __DIR__ . '/loan_service.php';
+
+if (session_status() !== PHP_SESSION_ACTIVE) {
+    session_start();
+}
+if (empty($_SESSION['csrf_token'])) {
+    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+}
+
+$message = null;
+$error = null;
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'return_loan') {
+    $token = (string) ($_POST['csrf_token'] ?? '');
+    $loanId = filter_input(INPUT_POST, 'loan_id', FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+
+    if (!hash_equals($_SESSION['csrf_token'], $token)) {
+        $error = 'Sesi borang tidak sah. Sila muat semula halaman.';
+    } elseif ($loanId === false || $loanId === null) {
+        $error = 'ID pinjaman tidak sah.';
+    } else {
+        try {
+            returnLoan($pdo, (int) $loanId);
+            $message = "Pinjaman #{$loanId} berjaya dipulangkan dan baki peralatan telah dikemas kini.";
+        } catch (DomainException $e) {
+            $error = $e->getMessage();
+        } catch (Throwable $e) {
+            $error = 'Ralat memproses pemulangan pinjaman.';
+        }
+    }
+}
