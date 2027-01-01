@@ -3,7 +3,7 @@
  * Simpan pinjaman dan tolak baki dalam SATU transaksi
  * @param array<int, int> $items [equipment_id => quantity]
  */
-function createLoan(PDO $pdo, string $borrower, array $items): int
+function createLoan (beginTransaction(), commit(), dan rollBack()): int
 {
     $pdo->beginTransaction();
     try {
