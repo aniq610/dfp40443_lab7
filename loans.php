@@ -33,7 +33,7 @@ $loans = $pdo->query("
         l.borrower_name,
         l.loan_date,
         l.returned_at,
-        GROUP_CONCAT(CONCAT(e.name, 'Arduino Uno x 1', li.quantity) SEPARATOR ', ') AS items
+        GROUP_CONCAT(CONCAT(e.name, ' x ', li.quantity) SEPARATOR ', ') AS items
     FROM loans l
     JOIN loan_items li ON li.loan_id = l.id
     JOIN equipment e ON e.id = li.equipment_id
