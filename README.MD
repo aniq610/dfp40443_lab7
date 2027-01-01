@@ -12,10 +12,7 @@
 - **Dengan transaksi (aktif):** Apabila baki Kamera DSLR tidak mencukupi dan `DomainException` dilempar, `rollBack()` membatalkan semua perubahan. Baki Arduino Uno, baki Kamera DSLR, dan bilangan baris dalam `loans` **tidak berubah** (sifat *Atomicity*: semua atau tiada).
 - **Tanpa transaksi (baris dikomen):** Rekod pinjaman baharu sempat masuk dalam `loans` dan baki **Arduino Uno** berkurang 1 unit sebelum ralat berlaku pada **Kamera DSLR** (baki Kamera DSLR kekal). Data menjadi tidak konsisten kerana tiada pembatalan menyeluruh.
 
-### Bukti tangkapan skrin
-- Sebelum ujian: *(masukkan gambar / rujukan)*
-- Selepas ujian (dengan transaksi): *(masukkan gambar / rujukan)*
-- Selepas ujian (tanpa transaksi): *(masukkan gambar / rujukan)*
+
 
 ---
 
