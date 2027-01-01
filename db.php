@@ -2,7 +2,7 @@
 
 $dbHost = 'localhost';
 $dbPort = '3306';
-$dbName = 'lab_loan';
+$dbName = 'lab_loan_v2';
 $dbUser = 'root';
 $dbPassword = '';
 

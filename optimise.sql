@@ -1,4 +1,4 @@
-USE lab_loan;
+USE lab_loan_v2;
 
 -- Jalankan satu demi satu dan bandingkan lajur type, key dan rows
 EXPLAIN SELECT id, name FROM equipment WHERE name = 'Arduino Uno';
