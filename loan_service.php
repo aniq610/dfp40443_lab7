@@ -148,9 +148,3 @@ function returnLoan(PDO $pdo, int $loanId): void
         throw $error;
     }
 }
-```[cite: 2, 4, 9]
-
-Apa yang dikemas kini berbanding versi awal:
-* Gabung & susun (`ksort` / `ORDER BY equipment_id ASC`) item pinjaman untuk kurangkan risiko *deadlock*[cite: 2, 4].
-* Guna *named placeholders* (`:id`, `:qty`, dll.) supaya lebih jelas dibaca[cite: 19].
-* Dalam `returnLoan()`, guna `SELECT ... FOR UPDATE` untuk asingkan kes "ID tidak wujud" vs "sudah dipulangkan" dengan mesej ralat yang tepat[cite: 2, 9].
